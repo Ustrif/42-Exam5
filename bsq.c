@@ -32,6 +32,7 @@ static int take_map(FILE* file, bsq* bs)
 	if (res == -1)
 	{
 		fprintf(stderr, "Error: file first read\n");
+		free(line);
 		return (-1);
 	}
 	if (line[res - 1] != '\n')
@@ -73,6 +74,7 @@ static int take_map(FILE* file, bsq* bs)
 		if (res == -1)
 		{
 			fprintf(stderr, "Error: file %d read\n", i);
+			free(line);
 			return (-1);
 		}
 		if (line[res - 1] != '\n')
@@ -104,6 +106,19 @@ static int take_map(FILE* file, bsq* bs)
 		free(line);
 	}
 
+	line = NULL;
+	len = 0;
+	res = getline(&line, &len, file);
+	if (res != -1)
+	{
+		fprintf(stderr, "Error: extra lines\n");
+		free(line);
+		return (-1);
+	}
+	if (res == -1)
+	{
+		free(line);
+	}
 	return (0);
 }
 

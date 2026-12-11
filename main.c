@@ -28,7 +28,7 @@ int	main(int argc, char *argv[])
 
 			init_bsq(&arg);
 			int res = execute_bsq(file, &arg);
-			if (res <= 0)
+			if (res <= 0 && i + 1 != argc)
 			{
 				fprintf(stdout, "\n");
 			}
